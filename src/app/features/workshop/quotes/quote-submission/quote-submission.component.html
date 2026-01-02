@@ -1,0 +1,118 @@
+<div class="flex h-screen bg-gray-50">
+  <app-sidebar 
+    [user]="user" 
+    [isOpen]="sidebarOpen" 
+    (toggle)="toggleSidebar()"
+  ></app-sidebar>
+  
+  <div class="flex-1 flex flex-col overflow-hidden">
+    <app-header 
+      [user]="user" 
+      (menuToggle)="toggleSidebar()"
+    ></app-header>
+    
+    <main class="flex-1 overflow-y-auto p-6">
+      <div class="space-y-6">
+        <h3 class="text-xl font-semibold">Submit Quote</h3>
+        
+        <div class="bg-white rounded-lg shadow-sm p-6 max-w-2xl">
+          <form [formGroup]="quoteForm" (ngSubmit)="onSubmit()" class="space-y-4">
+            <!-- Service Request -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Service Request</label>
+              <select 
+                formControlName="requestId"
+                [class.border-red-500]="submitted && f['requestId'].errors"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="">Select a service request</option>
+                <option *ngFor="let req of serviceRequests" [value]="req.id">
+                  {{ req.vehicle }} - {{ req.service }}
+                </option>
+              </select>
+              <p *ngIf="submitted && f['requestId'].errors?.['required']" class="mt-1 text-xs text-red-600">
+                Please select a service request
+              </p>
+            </div>
+
+            <!-- Quote Amount -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Quote Amount (KSh)</label>
+              <input
+                type="number"
+                formControlName="amount"
+                [class.border-red-500]="submitted && f['amount'].errors"
+                placeholder="Enter amount"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+              />
+              <p *ngIf="submitted && f['amount'].errors" class="mt-1 text-xs text-red-600">
+                Please enter a valid amount
+              </p>
+            </div>
+
+            <!-- Estimated Completion Time -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Estimated Completion Time</label>
+              <input
+                type="text"
+                formControlName="estimatedTime"
+                [class.border-red-500]="submitted && f['estimatedTime'].errors"
+                placeholder="e.g., 2-3 days"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+              />
+              <p *ngIf="submitted && f['estimatedTime'].errors?.['required']" class="mt-1 text-xs text-red-600">
+                Estimated time is required
+              </p>
+            </div>
+
+            <!-- Description -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Description & Parts</label>
+              <textarea
+                rows="4"
+                formControlName="description"
+                [class.border-red-500]="submitted && f['description'].errors"
+                placeholder="Describe the work to be done and parts needed..."
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+              ></textarea>
+              <p *ngIf="submitted && f['description'].errors?.['required']" class="mt-1 text-xs text-red-600">
+                Description is required
+              </p>
+            </div>
+
+            <!-- Upload Documents -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Upload Supporting Documents</label>
+              <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                <svg class="w-12 h-12 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                    d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+                <p class="text-sm text-gray-600">Click to upload or drag and drop</p>
+                <p class="text-xs text-gray-500 mt-1">PDF, JPG, PNG up to 10MB</p>
+              </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex gap-4 pt-4">
+              <button 
+                type="submit" 
+                class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700"
+              >
+                Submit Quote
+              </button>
+              <button 
+                type="button"
+                (click)="router.navigate(['/workshop/dashboard'])"
+                class="px-6 bg-gray-100 text-gray-700 py-2 rounded-lg hover:bg-gray-200"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+

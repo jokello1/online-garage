@@ -1,0 +1,63 @@
+<div class="flex h-screen bg-gray-50">
+  <app-sidebar 
+    [user]="user" 
+    [isOpen]="sidebarOpen" 
+    (toggle)="toggleSidebar()"
+  ></app-sidebar>
+  
+  <div class="flex-1 flex flex-col overflow-hidden">
+    <app-header 
+      [user]="user" 
+      (menuToggle)="toggleSidebar()"
+    ></app-header>
+    
+    <main class="flex-1 overflow-y-auto p-6">
+      <div class="space-y-6">
+        <div class="flex justify-between items-center">
+          <h3 class="text-xl font-semibold">My Vehicles</h3>
+          <button 
+            (click)="openVehicleForm()"
+            class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+          >
+            + Add Vehicle
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div *ngFor="let vehicle of vehicles" class="bg-white rounded-lg shadow-sm p-6">
+            <div class="w-full h-40 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg mb-4 flex items-center justify-center">
+              <svg class="w-20 h-20 text-white opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                  d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+              </svg>
+            </div>
+            <h4 class="font-semibold text-lg mb-2">{{ vehicle.year }} {{ vehicle.make }} {{ vehicle.model }}</h4>
+            <div class="space-y-2 text-sm text-gray-600">
+              <p>Plate: <span class="font-medium text-gray-900">{{ vehicle.plate }}</span></p>
+              <p>Status: 
+                <span [ngClass]="{
+                  'text-green-600': vehicle.status === 'Active',
+                  'text-yellow-600': vehicle.status === 'In Service'
+                }" class="font-medium">{{ vehicle.status }}</span>
+              </p>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg hover:bg-gray-200 text-sm">
+                Edit
+              </button>
+              <button class="flex-1 bg-blue-50 text-blue-600 px-3 py-2 rounded-lg hover:bg-blue-100 text-sm">
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Vehicle Form Modal -->
+<app-vehicle-form 
+  *ngIf="showVehicleForm" 
+  (close)="closeVehicleForm()"
+></app-vehicle-form>

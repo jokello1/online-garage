@@ -1,0 +1,101 @@
+<div class="flex h-screen bg-gray-50">
+  <app-sidebar 
+    [user]="user" 
+    [isOpen]="sidebarOpen" 
+    (toggle)="toggleSidebar()"
+  ></app-sidebar>
+  
+  <div class="flex-1 flex flex-col overflow-hidden">
+    <app-header 
+      [user]="user" 
+      (menuToggle)="toggleSidebar()"
+    ></app-header>
+    
+    <main class="flex-1 overflow-y-auto p-6">
+      <div class="space-y-6">
+        <h3 class="text-xl font-semibold">Service Verification</h3>
+
+        <div class="space-y-4">
+          <div *ngFor="let service of pendingServices" class="bg-white rounded-lg shadow-sm p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h4 class="font-semibold text-lg">{{ service.vehicle }}</h4>
+                <p class="text-gray-600">{{ service.service }}</p>
+                <div class="flex gap-4 mt-2 text-sm text-gray-500">
+                  <span>Workshop: {{ service.workshop }}</span>
+                  <span>Owner: {{ service.owner }}</span>
+                  <span>Completed: {{ service.completedDate }}</span>
+                </div>
+              </div>
+              <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs font-medium">
+                Pending Review
+              </span>
+            </div>
+
+            <!-- Service Documents -->
+            <div class="mb-4 p-4 bg-gray-50 rounded-lg">
+              <h5 class="font-medium mb-2 text-sm">Service Documents</h5>
+              <div class="flex gap-2 flex-wrap">
+                <button 
+                  *ngFor="let doc of service.documents"
+                  (click)="downloadDocument(doc)"
+                  class="flex items-center gap-2 px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm hover:bg-gray-50"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  {{ doc }}
+                </button>
+              </div>
+            </div>
+
+            <!-- QA Notes -->
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-gray-700 mb-2">QA Notes</label>
+              <textarea
+                rows="3"
+                [(ngModel)]="service.notes"
+                (input)="updateNotes(service.id, service.notes)"
+                placeholder="Add verification notes..."
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 text-sm"
+              ></textarea>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex gap-2">
+              <button 
+                (click)="approveService(service.id)"
+                class="flex-1 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700"
+              >
+                Approve Service
+              </button>
+              <button 
+                (click)="requestRevision(service.id)"
+                class="flex-1 bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700"
+              >
+                Request Revision
+              </button>
+              <button 
+                (click)="viewDetails(service.id)"
+                class="px-6 bg-gray-100 text-gray-700 py-2 rounded-lg hover:bg-gray-200"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div *ngIf="pendingServices.length === 0" class="bg-white rounded-lg shadow-sm p-12 text-center">
+            <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h3 class="text-lg font-medium text-gray-900 mb-2">All Caught Up!</h3>
+            <p class="text-gray-600">No pending services to verify at the moment.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

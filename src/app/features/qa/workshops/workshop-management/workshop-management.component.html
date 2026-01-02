@@ -1,0 +1,79 @@
+<div class="flex h-screen bg-gray-50">
+  <app-sidebar 
+    [user]="user" 
+    [isOpen]="sidebarOpen" 
+    (toggle)="toggleSidebar()"
+  ></app-sidebar>
+  
+  <div class="flex-1 flex flex-col overflow-hidden">
+    <app-header 
+      [user]="user" 
+      (menuToggle)="toggleSidebar()"
+    ></app-header>
+    
+    <main class="flex-1 overflow-y-auto p-6">
+      <div class="space-y-6">
+        <div class="flex justify-between items-center">
+          <h3 class="text-xl font-semibold">Workshop Management</h3>
+          <button 
+            (click)="addWorkshop()"
+            class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+          >
+            + Add Workshop
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div *ngFor="let workshop of workshops" class="bg-white rounded-lg shadow-sm p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h4 class="font-semibold text-lg">{{ workshop.name }}</h4>
+                <p class="text-sm text-gray-600">{{ workshop.location }}</p>
+              </div>
+              <div class="flex items-center gap-1">
+                <span class="text-yellow-500">★</span>
+                <span class="font-medium">{{ workshop.rating }}</span>
+              </div>
+            </div>
+
+            <div class="space-y-3 mb-4">
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-600">Services Completed</span>
+                <span class="font-medium">{{ workshop.services }}</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-600">Quality Score</span>
+                <span [ngClass]="getScoreColor(workshop.score)" class="font-medium">
+                  {{ workshop.score }}%
+                </span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div 
+                  [ngClass]="getProgressColor(workshop.score)"
+                  class="h-2 rounded-full transition-all duration-300"
+                  [style.width.%]="workshop.score"
+                ></div>
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              <button 
+                (click)="viewDetails(workshop.id)"
+                class="flex-1 bg-blue-50 text-blue-600 px-3 py-2 rounded-lg hover:bg-blue-100 text-sm"
+              >
+                View Details
+              </button>
+              <button 
+                (click)="editWorkshop(workshop.id)"
+                class="flex-1 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg hover:bg-gray-200 text-sm"
+              >
+                Edit
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+

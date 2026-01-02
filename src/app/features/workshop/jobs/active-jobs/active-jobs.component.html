@@ -1,0 +1,64 @@
+<div class="flex h-screen bg-gray-50">
+  <app-sidebar 
+    [user]="user" 
+    [isOpen]="sidebarOpen" 
+    (toggle)="toggleSidebar()"
+  ></app-sidebar>
+  
+  <div class="flex-1 flex flex-col overflow-hidden">
+    <app-header 
+      [user]="user" 
+      (menuToggle)="toggleSidebar()"
+    ></app-header>
+    
+    <main class="flex-1 overflow-y-auto p-6">
+      <div class="space-y-6">
+        <h3 class="text-xl font-semibold">Active Jobs</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div *ngFor="let job of activeJobs" class="bg-white rounded-lg shadow-sm p-6">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <h4 class="font-semibold text-lg">{{ job.vehicle }}</h4>
+                <p class="text-sm text-gray-600">{{ job.service }}</p>
+                <p class="text-xs text-gray-500 mt-1">Owner: {{ job.owner }}</p>
+              </div>
+              <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-medium">
+                In Progress
+              </span>
+            </div>
+
+            <div class="mb-4">
+              <div class="flex justify-between text-sm mb-2">
+                <span class="text-gray-600">Progress</span>
+                <span class="font-medium">{{ job.progress }}%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div 
+                  class="bg-blue-600 h-2 rounded-full transition-all duration-300" 
+                  [style.width.%]="job.progress"
+                ></div>
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              <button 
+                (click)="updateProgress(job.id)"
+                class="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 text-sm"
+              >
+                Update Progress
+              </button>
+              <button 
+                (click)="viewDetails(job.id)"
+                class="flex-1 bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 text-sm"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
